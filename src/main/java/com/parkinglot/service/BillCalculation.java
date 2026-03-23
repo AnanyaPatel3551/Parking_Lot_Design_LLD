@@ -1,3 +1,9 @@
+package main.java.com.parkinglot.service;
+
+import main.java.com.parkinglot.enums.SlotType;
+import main.java.com.parkinglot.model.Bill;
+import main.java.com.parkinglot.model.ParkingTicket;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 

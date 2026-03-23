@@ -1,36 +1,25 @@
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+package main.java.com.parkinglot.client;
 
+import main.java.com.parkinglot.config.ParkingLotConfig;
+import main.java.com.parkinglot.enums.SlotType;
+import main.java.com.parkinglot.enums.VehicleType;
+import main.java.com.parkinglot.model.Vehicle;
+import main.java.com.parkinglot.model.ParkingTicket;
+import main.java.com.parkinglot.model.Bill;
+import main.java.com.parkinglot.service.ParkingLot;
+
+import java.time.LocalDateTime;
 public class Client {
 
     public static void main(String[] args) {
 
-        // Create floors
-        Floor floor1 = new Floor(1);
-        floor1.addSlot(new Slot(1, SlotType.SMALL));
-        floor1.addSlot(new Slot(2, SlotType.MEDIUM));
-        floor1.addSlot(new Slot(3, SlotType.LARGE));
+        ParkingLot parkingLot = ParkingLot.initializeParkingLot(
+                2,                 // number of floors
+                ParkingLotConfig.sampleSlotConfig(),
+                ParkingLotConfig.sampleGates(),
+                ParkingLotConfig.sampleDistanceMatrix()
+        );
 
-        List<Floor> floors = new ArrayList<>();
-        floors.add(floor1);
-
-        // Distance matrix
-        DistanceMatrix matrix = new DistanceMatrix();
-        matrix.setDistance(1, 1, 5);
-        matrix.setDistance(1, 2, 2);
-        matrix.setDistance(1, 3, 7);
-
-        // Slot allocation system
-        SlotCheck slotCheck = new SlotCheck(floors, matrix);
-
-        // Billing system
-        BillCalculation billCalculation = new BillCalculation();
-
-        // Parking lot system
-        ParkingLot parkingLot = new ParkingLot(slotCheck, billCalculation);
-
-        // Vehicle enters
         Vehicle vehicle = new Vehicle(
                 "KA01AB1234",
                 "Red",
@@ -49,10 +38,9 @@ public class Client {
 
         parkingLot.showStatus();
 
-        // Vehicle exits
         Bill bill = parkingLot.generateBill(
                 ticket,
-                LocalDateTime.now().plusHours(3)
+                LocalDateTime.now().plusHours(2)
         );
 
         System.out.println(bill);

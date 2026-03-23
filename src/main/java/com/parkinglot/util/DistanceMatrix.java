@@ -1,3 +1,5 @@
+package main.java.com.parkinglot.util;
+
 import java.util.HashMap;
 import java.util.Map;
 

@@ -1,3 +1,5 @@
+package main.java.com.parkinglot.model;
+
 import java.util.ArrayList;
 import java.util.List;
 

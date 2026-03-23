@@ -1,3 +1,7 @@
+package main.java.com.parkinglot.model;
+
+import main.java.com.parkinglot.enums.SlotType;
+
 // Represents one parking slot
 public class Slot {
 

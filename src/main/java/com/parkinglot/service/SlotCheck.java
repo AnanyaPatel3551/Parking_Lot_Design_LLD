@@ -1,3 +1,10 @@
+package main.java.com.parkinglot.service;
+
+import main.java.com.parkinglot.enums.SlotType;
+import main.java.com.parkinglot.model.Floor;
+import main.java.com.parkinglot.model.Slot;
+import main.java.com.parkinglot.util.DistanceMatrix;
+
 import java.util.List;
 
 // Responsible for finding nearest available slot

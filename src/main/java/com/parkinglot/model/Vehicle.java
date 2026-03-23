@@ -1,3 +1,7 @@
+package main.java.com.parkinglot.model;
+
+import main.java.com.parkinglot.enums.VehicleType;
+
 // Represents a vehicle entering the parking lot
 public class Vehicle {
 

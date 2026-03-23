@@ -1,3 +1,5 @@
+package main.java.com.parkinglot.model;
+
 // Represents an entry gate
 public class EntryGate {
 

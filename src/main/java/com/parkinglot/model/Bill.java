@@ -1,3 +1,5 @@
+package main.java.com.parkinglot.model;
+
 // Stores final bill details
 public class Bill {
 

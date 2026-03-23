@@ -1,3 +1,5 @@
+package main.java.com.parkinglot.model;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 

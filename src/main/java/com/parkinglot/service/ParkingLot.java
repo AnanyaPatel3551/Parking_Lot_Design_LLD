@@ -1,36 +1,54 @@
-import java.time.LocalDateTime;
+package main.java.com.parkinglot.service;
+import main.java.com.parkinglot.enums.SlotType;
+import main.java.com.parkinglot.model.*;
+import main.java.com.parkinglot.util.DistanceMatrix;
+
 import java.util.List;
 
-// Main class that client interacts with
 public class ParkingLot {
 
+    private List<Floor> floors;
     private SlotCheck slotCheck;
     private BillCalculation billCalculation;
+    private DistanceMatrix distanceMatrix;
 
-    public ParkingLot(SlotCheck slotCheck, BillCalculation billCalculation) {
-        this.slotCheck = slotCheck;
-        this.billCalculation = billCalculation;
+    private ParkingLot() {
     }
 
-    // Generates ticket when vehicle enters
+    public static ParkingLot initializeParkingLot(
+            int numberOfFloors,
+            List<Floor> floors,
+            List<EntryGate> gates,
+            DistanceMatrix matrix
+    ) {
+
+        ParkingLot parkingLot = new ParkingLot();
+
+        parkingLot.floors = floors;
+        parkingLot.distanceMatrix = matrix;
+
+        // Internal services created here
+        parkingLot.slotCheck = new SlotCheck(floors, matrix);
+        parkingLot.billCalculation = new BillCalculation();
+
+        return parkingLot;
+    }
+
     public ParkingTicket generateParkingTicket(
             Vehicle vehicle,
-            LocalDateTime inTime,
+            java.time.LocalDateTime inTime,
             SlotType requestedSlot,
             int entryGateId) {
 
         Slot slot = slotCheck.assignSlot(requestedSlot, entryGateId);
-
         slot.occupy();
 
         return new ParkingTicket(vehicle, slot, inTime, entryGateId);
     }
 
-    // Generates bill when vehicle exits
-    public Bill generateBill(ParkingTicket ticket, LocalDateTime outTime) {
+    public Bill generateBill(ParkingTicket ticket, java.time.LocalDateTime outTime) {
 
         Bill bill = billCalculation.calculateBill(ticket, outTime);
-
         ticket.getSlot().free();
 
         return bill;
